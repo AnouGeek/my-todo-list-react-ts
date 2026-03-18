@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 
+interface Task {
+  id: number;
+  text: string;
+  completed: boolean;
+}
+
 function App() {
-  const [tasks, setTasks] = useState(() => {
+  const [tasks, setTasks] = useState<Task[]>(() => {
     const savedTasks = localStorage.getItem("todo-tasks");
     if (savedTasks) {
       return JSON.parse(savedTasks);
@@ -17,7 +23,7 @@ function App() {
   }, [tasks]);
 
   // submit
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (newTask.trim() === "") return;
     setTasks([...tasks, { id: Date.now(), text: newTask, completed: false }]);
@@ -25,13 +31,13 @@ function App() {
   };
 
   // delete
-  function handleDelete(id) {
+  function handleDelete(id: number) {
     const taskDeleted = tasks.filter((task) => task.id !== id);
     setTasks(taskDeleted);
   }
 
   // toggletask
-  const toggleTask = (id) => {
+  const toggleTask = (id: number) => {
     setTasks(
       tasks.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task,
